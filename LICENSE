@@ -21,4 +21,6 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 Note: bom-1.6.schema.json is the CycloneDX 1.6 schema from the official
-CycloneDX specification repository and remains under its upstream terms.
+CycloneDX specification repository, bundled unmodified and redistributed
+under the Apache License, Version 2.0. See NOTICE and
+LICENSE-APACHE-2.0.txt.

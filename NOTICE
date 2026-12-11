@@ -1,0 +1,18 @@
+CBOM inventory reference
+Copyright (c) 2026 Jiahui Miao
+
+This repository is licensed under the MIT License (see LICENSE), with
+one bundled third-party file:
+
+bom-1.6.schema.json
+  The official CycloneDX 1.6 JSON schema, bundled unmodified from the
+  CycloneDX specification repository:
+    https://github.com/CycloneDX/specification
+  (also served at http://cyclonedx.org/schema/bom-1.6.schema.json)
+
+  The schema states in its own "$comment" field: "CycloneDX JSON schema
+  is published under the terms of the Apache License 2.0."
+
+  It is redistributed here under the Apache License, Version 2.0.
+  The full text of that license is in LICENSE-APACHE-2.0.txt.
+  No changes have been made to the file.

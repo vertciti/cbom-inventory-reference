@@ -75,8 +75,9 @@ nobody re-reads is a snapshot of the day it was written.
   carries the six fields, under any namespace prefix.
 - `bom-1.6.schema.json` — the official schema, from
   https://github.com/CycloneDX/specification (also served at
-  http://cyclonedx.org/schema/bom-1.6.schema.json). Unmodified; see the
-  upstream repository for its terms.
+  http://cyclonedx.org/schema/bom-1.6.schema.json). Unmodified, and
+  redistributed under the Apache License 2.0 — see `NOTICE` and
+  `LICENSE-APACHE-2.0.txt`.
 - `VERIFICATION.md` — the actual runs, with output, including a
   deliberately broken copy to show the validator bites.
 
@@ -125,3 +126,9 @@ people can compare documents instead of brochures. If you run a small
 company, steal the sample. If you write guidance, the five criteria are
 there to be adopted, argued with, or replaced by better ones. Corrections
 are welcome and will be made in the open.
+
+## Licence
+
+MIT (see `LICENSE`), except `bom-1.6.schema.json`: the official CycloneDX
+1.6 schema, bundled unmodified under the Apache License 2.0 (see `NOTICE`
+and `LICENSE-APACHE-2.0.txt`).
