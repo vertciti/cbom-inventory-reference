@@ -1,0 +1,564 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:d690a8fe-e491-471c-8524-926c7252e2ef",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-11T00:00:00Z",
+    "tools": [
+      {
+        "vendor": "cbom-reference",
+        "name": "hand-built inventory",
+        "version": "1.0"
+      }
+    ],
+    "authors": [
+      {
+        "name": "Jiahui Miao"
+      }
+    ],
+    "component": {
+      "type": "platform",
+      "bom-ref": "acme-widgets",
+      "name": "Acme Widgets Inc. (fictional)",
+      "version": "1.0"
+    },
+    "properties": [
+      {
+        "name": "pqc:scope",
+        "value": "Fictional six-person company. Every name, domain, key and date is invented for this example."
+      },
+      {
+        "name": "pqc:status",
+        "value": "First cut. Complete by the five criteria in the README, not complete in the sense of finished: two rows cannot be measured from inside the company, and they say so."
+      },
+      {
+        "name": "pqc:fields",
+        "value": "Six properties on every asset: surface, evidence, verificationStatus, quantumExposure, nextAction, actionDate."
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "tls-website",
+      "name": "TLS 1.3, www.example.com",
+      "description": "Public website. Hybrid X25519MLKEM768 key establishment negotiated with capable clients; classical groups still accepted for older clients.",
+      "cryptoProperties": {
+        "assetType": "protocol"
+      },
+      "properties": [
+        {
+          "name": "pqc:surface",
+          "value": "public website"
+        },
+        {
+          "name": "pqc:evidence",
+          "value": "Handshake capture from two client stacks, 2026-11"
+        },
+        {
+          "name": "pqc:verificationStatus",
+          "value": "measured"
+        },
+        {
+          "name": "pqc:quantumExposure",
+          "value": "session confidentiality mitigated for hybrid-capable clients; authentication remains classical"
+        },
+        {
+          "name": "pqc:nextAction",
+          "value": "Measure hybrid share of real traffic; set a date to drop classical-only fallback"
+        },
+        {
+          "name": "pqc:actionDate",
+          "value": "2027-02-15"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "cert-website",
+      "name": "Website certificate, ECDSA P-256",
+      "description": "Leaf certificate for example.com and www.example.com, issued by a public CA. Chain terminates in an RSA-4096 root.",
+      "cryptoProperties": {
+        "assetType": "certificate"
+      },
+      "properties": [
+        {
+          "name": "pqc:surface",
+          "value": "public website"
+        },
+        {
+          "name": "pqc:evidence",
+          "value": "Certificate as served, read from the live endpoint"
+        },
+        {
+          "name": "pqc:verificationStatus",
+          "value": "measured"
+        },
+        {
+          "name": "pqc:quantumExposure",
+          "value": "classical signature; Shor-vulnerable"
+        },
+        {
+          "name": "pqc:nextAction",
+          "value": "Track CA post-quantum certificate roadmap; no action available to the subscriber yet"
+        },
+        {
+          "name": "pqc:actionDate",
+          "value": "2027-06-30"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "dkim-signing",
+      "name": "DKIM signing, RSA-2048",
+      "description": "Outbound mail signed with a single RSA-2048 selector published in DNS.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "RSA-2048",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc:surface",
+          "value": "email"
+        },
+        {
+          "name": "pqc:evidence",
+          "value": "DNS TXT record and a signed test message"
+        },
+        {
+          "name": "pqc:verificationStatus",
+          "value": "measured"
+        },
+        {
+          "name": "pqc:quantumExposure",
+          "value": "classical signature; Shor-vulnerable"
+        },
+        {
+          "name": "pqc:nextAction",
+          "value": "Watch IETF work on post-quantum DKIM; keep selector rotation rehearsed"
+        },
+        {
+          "name": "pqc:actionDate",
+          "value": "2027-03-31"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "mta-sts",
+      "name": "MTA-STS policy, enforce mode",
+      "description": "Inbound mail transport policy published and enforcing; TLS reporting address monitored.",
+      "cryptoProperties": {
+        "assetType": "protocol"
+      },
+      "properties": [
+        {
+          "name": "pqc:surface",
+          "value": "email"
+        },
+        {
+          "name": "pqc:evidence",
+          "value": "Policy file and DNS record as served; first TLS reports received"
+        },
+        {
+          "name": "pqc:verificationStatus",
+          "value": "measured-policy"
+        },
+        {
+          "name": "pqc:quantumExposure",
+          "value": "opportunistic transport downgrade exposure removed for senders that check the policy"
+        },
+        {
+          "name": "pqc:nextAction",
+          "value": "Review TLS reports monthly for senders still falling back to cleartext"
+        },
+        {
+          "name": "pqc:actionDate",
+          "value": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "ssh-host-keys",
+      "name": "SSH host and user keys, Ed25519",
+      "description": "Three servers, Ed25519 host keys, key-only login. No RSA keys accepted.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "Ed25519",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc:surface",
+          "value": "servers"
+        },
+        {
+          "name": "pqc:evidence",
+          "value": "sshd configuration and host key fingerprints from each machine"
+        },
+        {
+          "name": "pqc:verificationStatus",
+          "value": "measured"
+        },
+        {
+          "name": "pqc:quantumExposure",
+          "value": "classical authentication; Shor-vulnerable"
+        },
+        {
+          "name": "pqc:nextAction",
+          "value": "Test post-quantum key exchange in current OpenSSH on one server"
+        },
+        {
+          "name": "pqc:actionDate",
+          "value": "2027-01-31"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "vpn-wireguard",
+      "name": "Staff VPN, WireGuard (X25519)",
+      "description": "Remote access for six people. Classical key exchange, no pre-shared keys in use.",
+      "cryptoProperties": {
+        "assetType": "protocol"
+      },
+      "properties": [
+        {
+          "name": "pqc:surface",
+          "value": "remote access"
+        },
+        {
+          "name": "pqc:evidence",
+          "value": "Server and client configurations"
+        },
+        {
+          "name": "pqc:verificationStatus",
+          "value": "documented"
+        },
+        {
+          "name": "pqc:quantumExposure",
+          "value": "harvest-now-decrypt-later risk on recorded traffic"
+        },
+        {
+          "name": "pqc:nextAction",
+          "value": "Add pre-shared keys as an interim step; evaluate post-quantum VPN options"
+        },
+        {
+          "name": "pqc:actionDate",
+          "value": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "code-signing",
+      "name": "Release signing, ECDSA P-384",
+      "description": "Current software releases signed in CI with an ECDSA P-384 key held in a cloud KMS.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "ECDSA P-384",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc:surface",
+          "value": "code signing"
+        },
+        {
+          "name": "pqc:evidence",
+          "value": "KMS key metadata and a verified release signature"
+        },
+        {
+          "name": "pqc:verificationStatus",
+          "value": "measured"
+        },
+        {
+          "name": "pqc:quantumExposure",
+          "value": "classical signature; Shor-vulnerable"
+        },
+        {
+          "name": "pqc:nextAction",
+          "value": "Plan dual signing once the KMS offers ML-DSA"
+        },
+        {
+          "name": "pqc:actionDate",
+          "value": "2027-04-30"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "historical-release-signatures",
+      "name": "Historical release signatures, 2019-2023",
+      "description": "Old installers and documents signed with a retired RSA-2048 key. Nothing new is signed with it, but customers still verify those files, and the company still stands behind them.",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material"
+      },
+      "properties": [
+        {
+          "name": "pqc:surface",
+          "value": "archives"
+        },
+        {
+          "name": "pqc:evidence",
+          "value": "Release archive listing; sample signatures verified against the retired public key"
+        },
+        {
+          "name": "pqc:verificationStatus",
+          "value": "measured-partial"
+        },
+        {
+          "name": "pqc:quantumExposure",
+          "value": "historical signature authenticity is Shor-vulnerable; a future forgery would be indistinguishable from the original"
+        },
+        {
+          "name": "pqc:nextAction",
+          "value": "Re-sign or timestamp the archive while the old signatures still mean something"
+        },
+        {
+          "name": "pqc:actionDate",
+          "value": "2027-05-31"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "archive-hashes",
+      "name": "Archive integrity, SHA-256 manifest",
+      "description": "SHA-256 manifest over the document archive, stored in two places.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "parameterSetIdentifier": "SHA-256",
+          "cryptoFunctions": [
+            "digest"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc:surface",
+          "value": "archives"
+        },
+        {
+          "name": "pqc:evidence",
+          "value": "Manifest file and a spot re-hash of twenty documents"
+        },
+        {
+          "name": "pqc:verificationStatus",
+          "value": "measured"
+        },
+        {
+          "name": "pqc:quantumExposure",
+          "value": "adequate long-term collision margin; authenticity, not integrity, is the exposed property"
+        },
+        {
+          "name": "pqc:nextAction",
+          "value": "Bind the manifest into the archive re-signing work above"
+        },
+        {
+          "name": "pqc:actionDate",
+          "value": "2027-05-31"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "cloud-storage-encryption",
+      "name": "Cloud object storage, provider-managed keys",
+      "description": "Customer files in provider object storage, encrypted at rest with AES-256 under keys the provider holds. The company chooses the service; it does not hold the keys and cannot change the algorithms.",
+      "cryptoProperties": {
+        "assetType": "protocol"
+      },
+      "properties": [
+        {
+          "name": "pqc:surface",
+          "value": "cloud storage"
+        },
+        {
+          "name": "pqc:evidence",
+          "value": "Provider documentation and bucket settings; the cryptography itself is on the provider side of the line"
+        },
+        {
+          "name": "pqc:verificationStatus",
+          "value": "dependency-only"
+        },
+        {
+          "name": "pqc:quantumExposure",
+          "value": "provider transport and at-rest dependency; harvest-now-decrypt-later risk sits with the provider's key exchange"
+        },
+        {
+          "name": "pqc:nextAction",
+          "value": "Ask the provider, in writing, for its post-quantum key exchange dates; file the answer here"
+        },
+        {
+          "name": "pqc:actionDate",
+          "value": "2027-01-15"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "payment-provider-internal",
+      "name": "Payment provider, internal cryptography",
+      "description": "Card payments run entirely inside the payment provider. The company holds no card data and no keys, and has no way to inspect what the provider uses internally.",
+      "cryptoProperties": {
+        "assetType": "protocol"
+      },
+      "properties": [
+        {
+          "name": "pqc:surface",
+          "value": "payments"
+        },
+        {
+          "name": "pqc:evidence",
+          "value": "Contract and integration documentation only; no measurement is possible from outside"
+        },
+        {
+          "name": "pqc:verificationStatus",
+          "value": "unverifiable-internal"
+        },
+        {
+          "name": "pqc:quantumExposure",
+          "value": "unknown internal cryptography"
+        },
+        {
+          "name": "pqc:nextAction",
+          "value": "Request the provider's migration statement; until it arrives this row stays unverifiable, not blank"
+        },
+        {
+          "name": "pqc:actionDate",
+          "value": "2027-01-15"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "sso-saml",
+      "name": "Single sign-on, SAML assertions signed RSA-2048",
+      "description": "Identity provider signs assertions with RSA-2048; the company configures the trust, the provider holds the key.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "RSA-2048",
+          "cryptoFunctions": [
+            "verify"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc:surface",
+          "value": "identity"
+        },
+        {
+          "name": "pqc:evidence",
+          "value": "Federation metadata as published by the provider"
+        },
+        {
+          "name": "pqc:verificationStatus",
+          "value": "documented"
+        },
+        {
+          "name": "pqc:quantumExposure",
+          "value": "classical signature; Shor-vulnerable"
+        },
+        {
+          "name": "pqc:nextAction",
+          "value": "Ask the identity provider for its ML-DSA plans at contract renewal"
+        },
+        {
+          "name": "pqc:actionDate",
+          "value": "2027-08-31"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "backup-encryption",
+      "name": "Off-site backups, AES-256-GCM, X25519 key wrapping",
+      "description": "Nightly backups encrypted before they leave the building. Symmetric part is fine for decades; the key wrapping is the classical link.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "parameterSetIdentifier": "AES-256-GCM",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc:surface",
+          "value": "backups"
+        },
+        {
+          "name": "pqc:evidence",
+          "value": "Backup tool configuration and a test restore"
+        },
+        {
+          "name": "pqc:verificationStatus",
+          "value": "measured"
+        },
+        {
+          "name": "pqc:quantumExposure",
+          "value": "harvest-now-decrypt-later risk through the classical key wrapping, not the cipher"
+        },
+        {
+          "name": "pqc:nextAction",
+          "value": "Move to hybrid key wrapping when the backup tool ships it; re-wrap old backup keys"
+        },
+        {
+          "name": "pqc:actionDate",
+          "value": "2027-03-10"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "acme-widgets",
+      "dependsOn": [
+        "tls-website",
+        "cert-website",
+        "dkim-signing",
+        "mta-sts",
+        "ssh-host-keys",
+        "vpn-wireguard",
+        "code-signing",
+        "historical-release-signatures",
+        "archive-hashes",
+        "cloud-storage-encryption",
+        "payment-provider-internal",
+        "sso-saml",
+        "backup-encryption"
+      ]
+    }
+  ]
+}
