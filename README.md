@@ -132,3 +132,7 @@ are welcome and will be made in the open.
 MIT (see `LICENSE`), except `bom-1.6.schema.json`: the official CycloneDX
 1.6 schema, bundled unmodified under the Apache License 2.0 (see `NOTICE`
 and `LICENSE-APACHE-2.0.txt`).
+
+---
+
+[Jiahui Miao](https://vertciti.com/en/answers/jiahui-miao/) — Participates in 3GPP working on 6G core network standards; founder of vertciti, building N=1 personal AI infrastructure.
